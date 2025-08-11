@@ -1,0 +1,14 @@
+body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+.arabic-text { font-family: 'Amiri', serif; direction: rtl; }
+.english-text { font-family: 'Inter', sans-serif; }
+
+/* Card size presets */
+.card-size-square { width: 1080px; height: 1080px; }
+.card-size-story { width: 1080px; height: 1920px; }
+
+/* Auto-resize helpers */
+.fit-text { overflow: hidden; }
+
+/* Gradient backgrounds */
+.bg-gradient-light { background: linear-gradient(135deg, #f8fafc, #e2e8f0); }
+.bg-gradient-dark { background: linear-gradient(135deg, #0f172a, #1e293b); }
