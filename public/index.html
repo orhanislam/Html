@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hadith Card Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-slate-100 to-slate-200 text-slate-800">
+    <div class="max-w-6xl mx-auto p-6">
+      <header class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold">Hadith Card Generator</h1>
+        <a href="https://sunnah.com/developers" target="_blank" rel="noreferrer" class="text-sm text-slate-500 hover:text-slate-700">Sunnah.com API</a>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section class="bg-white rounded-xl shadow p-5">
+          <form id="hadithForm" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-1" for="collection">Collection</label>
+              <select id="collection" class="w-full rounded border-slate-300">
+                <option value="bukhari">Sahih al-Bukhari</option>
+                <option value="muslim">Sahih Muslim</option>
+                <option value="tirmidhi">Jami' at-Tirmidhi</option>
+                <option value="abudawud">Sunan Abi Dawud</option>
+                <option value="nasai">Sunan an-Nasa'i</option>
+                <option value="ibnmajah">Sunan Ibn Majah</option>
+                <option value="malik">Muwatta Malik</option>
+                <option value="ahmad">Musnad Ahmad</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium mb-1" for="book">Book number</label>
+                <input id="book" type="number" min="1" class="w-full rounded border-slate-300" placeholder="1" required />
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-1" for="num">Hadith number (optional)</label>
+                <input id="num" type="number" min="1" class="w-full rounded border-slate-300" placeholder="1" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium mb-1" for="size">Size</label>
+                <select id="size" class="w-full rounded border-slate-300">
+                  <option value="square">Square 1080×1080</option>
+                  <option value="story">Story 1080×1920</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-1" for="theme">Theme</label>
+                <select id="theme" class="w-full rounded border-slate-300">
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-slate-900 text-white px-4 py-2 hover:bg-slate-800">Generate</button>
+              <button id="downloadBtn" type="button" class="inline-flex items-center justify-center rounded-lg bg-emerald-600 text-white px-4 py-2 hover:bg-emerald-500 disabled:opacity-50" disabled>Download PNG</button>
+            </div>
+
+            <p id="errorMsg" class="text-sm text-red-600 hidden"></p>
+          </form>
+        </section>
+
+        <section class="bg-white rounded-xl shadow p-5">
+          <h2 class="text-sm font-semibold text-slate-600 mb-3">Live preview</h2>
+          <div id="previewContainer" class="w-full overflow-auto">
+            <div id="card" class="mx-auto"></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="mt-8 text-center text-xs text-slate-500">
+        Built for demo purposes. Source: Sunnah.com API.
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
